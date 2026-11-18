@@ -10,16 +10,19 @@ class ListaDoble(Generic[T]):
 
     def __init__(self):
         """Iniciamos una lista vacía."""
-        self.cabeza: Optional[NodoDoble[T]] = None   
+        # O(1)
+        self.cabeza: Optional[NodoDoble[T]] = None
         self.cola: Optional[NodoDoble[T]] = None
         self.tamano = 0
- 
+
     def esta_vacia(self) -> bool:
         """Indicamos si la lista está vacía."""
+        # O(1)
         return self.tamano == 0
-    
+
     def insertar_inicio(self, dato: T) -> None:
         """Insertamos un elemento al inicio."""
+        # O(1)
         nuevo = NodoDoble(dato)
         nuevo._siguiente = self.cabeza
 
@@ -33,6 +36,7 @@ class ListaDoble(Generic[T]):
 
     def insertar_final(self, dato: T) -> None:
         """Insertamos un elemento al final."""
+        # O(1)
         nuevo = NodoDoble(dato)
         nuevo._anterior = self.cola
 
@@ -46,6 +50,7 @@ class ListaDoble(Generic[T]):
 
     def imprimir_reversa(self) -> None:
         """Mostramos los elementos desde el último al primero."""
+        # O(n)
         actual = self.cola
 
         while actual is not None:
@@ -54,10 +59,12 @@ class ListaDoble(Generic[T]):
 
     def __len__(self) -> int:
         """Devolvemos la cantidad de elementos."""
+        # O(1)
         return self.tamano
 
     def __str__(self) -> str:
         """Representamos los elementos de la lista."""
+        # O(n)
         resultado = ""
         actual = self.cabeza
 
