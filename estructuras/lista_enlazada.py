@@ -66,22 +66,26 @@ class ListaEnlazada(Generic[T]):
         self.tamano += 1
         return True
 
-    def buscar(self, dato: T) -> bool:
-        """Comprobamos si un dato está en la lista."""
+
+    def buscar(self, dato: T) -> int:
+        """Devolvemos la posición del dato o -1."""
         actual = self.cabeza
+        posicion = 0
 
         while actual is not None:
             if actual._dato == dato:
-                return True
+                return posicion
+
             actual = actual._siguiente
+            posicion += 1
 
-        return False
+        return -1
 
-    def obtener(self, posicion: int) -> Optional[T]:
+
+    def obtener(self, posicion: int) -> T:
         """Obtenemos el dato ubicado en una posición."""
-        # O(n): recorre la lista hasta encontrar la posición.
         if posicion < 0 or posicion >= self.tamano:
-            return None
+            raise IndexError("Posición fuera de rango")
 
         actual = self.cabeza
 
