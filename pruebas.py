@@ -2,12 +2,13 @@ from estructuras.lista_enlazada import ListaEnlazada
 from modelo.pedido import Pedido
 from modelo.cliente import Cliente
 from util.recursion import (
+
     sumar_valores,
     contar_urgentes,
     buscar_recursivo,
     invertir_lista
 )
-
+#---------------------------------------------------------------------#
 lista = ListaEnlazada()
 
 print("Eliminar de lista vacía:", lista.eliminar(10))
@@ -30,6 +31,7 @@ try:
 except IndexError:
     print("Posición inválida detectada")
 
+#---------------------------------------------------------------------#
 
 print("\n--- PRUEBA DE CLIENTES Y PEDIDOS ---")
 
@@ -49,6 +51,7 @@ print(cliente.historial)
 
 print("\nCantidad de pedidos:", len(cliente.historial))
 
+#---------------------------------------------------------------------#
 
 print("\n--- PRUEBAS DE RECURSION ---")
 
@@ -84,3 +87,29 @@ print("Lista invertida:", lista_recursiva)
 assert str(lista_recursiva) == "4 -> 3 -> 2 -> 1"
 
 print("Prueba de inversion: exitosa")
+
+#--------------------------------------------------------------------#
+
+from estructuras.pila import Pila
+
+print("\n--- PRUEBAS DE PILA ---")
+
+pila = Pila()
+
+pila.apilar(10)
+pila.apilar(20)
+pila.apilar(30)
+
+print("Cima:", pila.cima())
+print("Cantidad:", len(pila))
+
+print("Desapilamos:", pila.desapilar())
+print("Desapilamos:", pila.desapilar())
+print("Desapilamos:", pila.desapilar())
+
+print("Pila vacía:", pila.esta_vacia())
+
+try:
+    pila.desapilar()
+except IndexError:
+    print("Error de pila vacía detectado correctamente")
