@@ -1,4 +1,12 @@
 from estructuras.lista_enlazada import ListaEnlazada
+from modelo.pedido import Pedido
+from modelo.cliente import Cliente
+from util.recursion import (
+    sumar_valores,
+    contar_urgentes,
+    buscar_recursivo,
+    invertir_lista
+)
 
 lista = ListaEnlazada()
 
@@ -21,3 +29,58 @@ try:
     lista.obtener(10)
 except IndexError:
     print("Posición inválida detectada")
+
+
+print("\n--- PRUEBA DE CLIENTES Y PEDIDOS ---")
+
+cliente = Cliente(1, "Juan Perez", "3101234567", "Centro")
+
+pedido1 = Pedido(101, 1, "Hamburguesa", 25000, "Centro", False)
+pedido2 = Pedido(102, 1, "Pizza", 35000, "Centro", True)
+
+cliente.historial.insertar_final(pedido1)
+cliente.historial.insertar_final(pedido2)
+
+print("Cliente:")
+print(cliente)
+
+print("\nHistorial de pedidos:")
+print(cliente.historial)
+
+print("\nCantidad de pedidos:", len(cliente.historial))
+
+
+print("\n--- PRUEBAS DE RECURSION ---")
+
+print("Valor total:", sumar_valores(cliente.historial._cabeza))
+
+print("Pedidos urgentes:",
+      contar_urgentes(cliente.historial._cabeza))
+
+# Creamos una lista para probar la búsqueda y la inversión.
+lista_recursiva = ListaEnlazada()
+
+lista_recursiva.insertar_final(1)
+lista_recursiva.insertar_final(2)
+lista_recursiva.insertar_final(3)
+lista_recursiva.insertar_final(4)
+
+print("Buscar 3:",
+      buscar_recursivo(lista_recursiva._cabeza, 3))
+
+print("Buscar 8:",
+      buscar_recursivo(lista_recursiva._cabeza, 8))
+
+print("Lista original:", lista_recursiva)
+
+# Guardamos la cabeza anterior, que será la nueva cola.
+cabeza_anterior = lista_recursiva._cabeza
+
+lista_recursiva._cabeza = invertir_lista(lista_recursiva._cabeza)
+lista_recursiva._cola = cabeza_anterior
+
+print("Lista invertida:", lista_recursiva)
+
+assert str(lista_recursiva) == "4 -> 3 -> 2 -> 1"
+
+print("Prueba de inversion: exitosa")
