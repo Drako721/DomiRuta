@@ -2,9 +2,9 @@ from enum import Enum
 
 class EstadoPedido(Enum):
 
-    PENDIENTE = "Pendiente"
+    EN_ESPERA= "En espera"
     Asiganado = "Asignado"
-    COMPLETADO = "Completado"
+    ENTREGADO = "Entregado"
     CANCELADO =  "Cancelado" 
 class Pedido: 
   """ Representa un pedido  de Domiruta"""
@@ -19,7 +19,7 @@ class Pedido:
             self.valor = valor
             self.barrio_destino = barrio_destino
             self.urgente = urgente
-            self.estado = EstadoPedido.PENDIENTE
+            self.estado = EstadoPedido.EN_ESPERA
   def __str__(self) -> str :
       """Mostramos la iinformacion del pedido."""
       return f"{self.id} - {self.descripcion} - ${self.valor} - {self.estado.value}"

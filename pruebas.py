@@ -113,3 +113,37 @@ try:
     pila.desapilar()
 except IndexError:
     print("Error de pila vacía detectado correctamente")
+
+#--------------------------------------------------------------------#
+from modelo.operacion import Operacion
+from modelo.pedido import Pedido, EstadoPedido
+from estructuras.pila import Pila
+
+print("\n--- PRUEBA DE DESHACER OPERACION ---")
+
+pedido_prueba = Pedido(101, 1, "Pizza", 35000, "Centro", True)
+
+pila_operaciones = Pila[Operacion]()
+
+print("Estado inicial:", pedido_prueba.estado.value)
+
+# Guardamos la operacion antes de cancelar.
+operacion = Operacion("Cancelar",pedido_prueba,pedido_prueba.estado)
+
+pila_operaciones.apilar(operacion)
+
+# Cancelamos el pedido.
+pedido_prueba.estado = EstadoPedido.CANCELADO
+
+print("Estado actual:", pedido_prueba.estado.value)
+
+# Deshacemos la ultima operacion.
+ultima = pila_operaciones.desapilar()
+
+ultima.dato_afectado.estado = ultima.estado_anterior
+
+print("Estado despues de deshacer:", pedido_prueba.estado.value)
+
+assert pedido_prueba.estado == EstadoPedido.EN_ESPERA
+
+print("Prueba exitosa")
