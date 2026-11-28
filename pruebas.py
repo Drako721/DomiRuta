@@ -119,6 +119,8 @@ from modelo.operacion import Operacion
 from modelo.pedido import Pedido, EstadoPedido
 from estructuras.pila import Pila
 
+#--------------------------------------------------------------------#
+
 print("\n--- PRUEBA DE DESHACER OPERACION ---")
 
 pedido_prueba = Pedido(101, 1, "Pizza", 35000, "Centro", True)
@@ -147,3 +149,30 @@ print("Estado despues de deshacer:", pedido_prueba.estado.value)
 assert pedido_prueba.estado == EstadoPedido.EN_ESPERA
 
 print("Prueba exitosa")
+
+#-----------------------------------------------------------------#
+
+
+from estructuras.cola import Cola
+
+print("\n--- PRUEBAS DE COLA ---")
+
+cola = Cola()
+
+cola.encolar(10)
+cola.encolar(20)
+cola.encolar(30)
+
+print("Frente:", cola.frente())
+print("Cantidad:", len(cola))
+
+print("Desencolamos:", cola.desencolar())
+print("Desencolamos:", cola.desencolar())
+print("Desencolamos:", cola.desencolar())
+
+print("Cola vacia:", cola.esta_vacia())
+
+try:
+    cola.desencolar()
+except IndexError:
+    print("Error de cola vacia detectado correctamente")
