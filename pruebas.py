@@ -209,4 +209,88 @@ assert cuarto == "C"
 print("Cola vacia:", cola_prioridad.esta_vacia())
 print("Prueba exitosa")
 
+#-----------------------------------------------------------------#
 
+from estructuras.tabla_hash import TablaHash
+
+print("\n--- PRUEBAS DE TABLA HASH ---")
+
+tabla = TablaHash()
+
+# Prueba de insercion y colisiones
+tabla.insertar(3, "Juan")
+tabla.insertar(14, "Maria")
+tabla.insertar(25, "Carlos")
+
+print("Buscar codigo 3:", tabla.buscar(3))
+print("Buscar codigo 14:", tabla.buscar(14))
+print("Buscar codigo 25:", tabla.buscar(25))
+
+assert tabla.buscar(3) == "Juan"
+assert tabla.buscar(14) == "Maria"
+assert tabla.buscar(25) == "Carlos"
+
+print("Prueba de colisiones exitosa")
+
+# Prueba de busqueda de una clave inexistente
+assert tabla.buscar(99) is None
+
+print("Prueba de busqueda exitosa")
+
+# Prueba de actualizacion
+print("\n--- PRUEBA DE ACTUALIZACION ---")
+
+tabla.insertar(3, "Juan David")
+
+assert tabla.buscar(3) == "Juan David"
+assert len(tabla) == 3
+
+print("Dato actualizado:", tabla.buscar(3))
+print("Prueba de actualizacion exitosa")
+
+# Prueba de eliminacion
+print("\n--- PRUEBA DE ELIMINACION ---")
+
+print("Cantidad antes de eliminar:", len(tabla))
+
+assert tabla.eliminar(14) == True
+assert tabla.buscar(14) is None
+assert len(tabla) == 2
+
+print("Buscar codigo eliminado:", tabla.buscar(14))
+
+# Verificamos que los demas datos siguen almacenados
+assert tabla.buscar(3) == "Juan David"
+assert tabla.buscar(25) == "Carlos"
+
+# Intentamos eliminar una clave inexistente
+assert tabla.eliminar(99) == False
+
+print("Cantidad despues de eliminar:", len(tabla))
+print("Prueba de eliminacion exitosa")
+
+# Prueba de redimensionamiento
+print("\n--- PRUEBA DE REDIMENSIONAMIENTO ---")
+
+tabla2 = TablaHash()
+
+print("Capacidad inicial:", tabla2._capacidad)
+
+for i in range(1, 13):
+    tabla2.insertar(i, i)
+
+print("Capacidad actual:", tabla2._capacidad)
+print("Cantidad de elementos:", len(tabla2))
+print("Factor de carga:", tabla2.factor_carga())
+
+# Verificamos que no se perdieron elementos
+for i in range(1, 13):
+    assert tabla2.buscar(i) == i
+
+assert tabla2._capacidad == 23
+assert len(tabla2) == 12
+assert tabla2.factor_carga() <= 0.75
+
+print("Prueba de redimensionamiento exitosa")
+
+print("\nTODAS LAS PRUEBAS DE TABLA HASH EXITOSAS")
