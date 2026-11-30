@@ -176,3 +176,37 @@ try:
     cola.desencolar()
 except IndexError:
     print("Error de cola vacia detectado correctamente")
+
+#-----------------------------------------------------------------#
+
+
+from estructuras.cola_prioridad import ColaPrioridad
+
+print("\n--- PRUEBAS DE COLA DE PRIORIDAD ---")
+
+cola_prioridad = ColaPrioridad()
+
+cola_prioridad.encolar("A", False)
+cola_prioridad.encolar("B", True)
+cola_prioridad.encolar("C", False)
+cola_prioridad.encolar("D", True)
+
+print("Cantidad:", len(cola_prioridad))
+print("Frente:", cola_prioridad.frente())
+
+primero = cola_prioridad.desencolar()
+segundo = cola_prioridad.desencolar()
+tercero = cola_prioridad.desencolar()
+cuarto = cola_prioridad.desencolar()
+
+print("Orden de salida:", primero, segundo, tercero, cuarto)
+
+assert primero == "B"
+assert segundo == "D"
+assert tercero == "A"
+assert cuarto == "C"
+
+print("Cola vacia:", cola_prioridad.esta_vacia())
+print("Prueba exitosa")
+
+
