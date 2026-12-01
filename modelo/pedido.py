@@ -2,8 +2,8 @@ from enum import Enum
 
 class EstadoPedido(Enum):
 
-    EN_ESPERA= "En espera"
-    Asiganado = "Asignado"
+    EN_ESPERA = "En espera"
+    ASIGNADO = "Asignado"
     ENTREGADO = "Entregado"
     CANCELADO =  "Cancelado" 
 class Pedido: 

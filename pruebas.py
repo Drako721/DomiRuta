@@ -294,3 +294,177 @@ assert tabla2.factor_carga() <= 0.75
 print("Prueba de redimensionamiento exitosa")
 
 print("\nTODAS LAS PRUEBAS DE TABLA HASH EXITOSAS")
+
+#-------------------------------------------------------------------#
+
+from servicios.gestor_pedidos import GestorPedidos
+from estructuras.tabla_hash import TablaHash
+from modelo.cliente import Cliente
+from modelo.pedido import EstadoPedido
+
+print("\n--- PRUEBAS DEL GESTOR DE PEDIDOS ---")
+
+clientes_hash = TablaHash()
+
+cliente_prueba = Cliente(
+    123, "Juan", "3101234567", "Centro"
+)
+
+clientes_hash.insertar(123, cliente_prueba)
+
+gestor = GestorPedidos(clientes_hash)
+
+# Prueba de creacion de pedidos
+
+pedido_normal = gestor.crear_pedido(
+    123, "Hamburguesa", 25000, "Centro", False
+)
+
+pedido_urgente = gestor.crear_pedido(
+    123, "Pizza", 35000, "Centro", True
+)
+
+assert pedido_normal is not None
+assert pedido_urgente is not None
+assert len(cliente_prueba.historial) == 2
+
+print("Prueba de creacion exitosa")
+
+
+# Prueba de busqueda
+
+assert gestor.buscar_pedido(pedido_normal.id) == pedido_normal
+assert gestor.buscar_pedido(999) is None
+
+print("Prueba de busqueda exitosa")
+
+
+# Prueba de asignacion
+
+asignado = gestor.asignar_siguiente()
+
+assert asignado == pedido_urgente
+assert asignado.estado == EstadoPedido.ASIGNADO
+
+print("Pedido asignado:", asignado.descripcion)
+print("Prueba de asignacion exitosa")
+
+
+# Prueba de entrega
+
+assert gestor.entregar_pedido(pedido_urgente.id)
+assert pedido_urgente.estado == EstadoPedido.ENTREGADO
+
+print("Prueba de entrega exitosa")
+
+
+# Prueba de deshacer entrega
+
+gestor.deshacer()
+
+assert pedido_urgente.estado == EstadoPedido.ASIGNADO
+
+print("Prueba de deshacer entrega exitosa")
+
+
+# Prueba de cancelacion
+
+assert gestor.cancelar_pedido(pedido_normal.id)
+assert pedido_normal.estado == EstadoPedido.CANCELADO
+
+print("Estado del pedido:", pedido_normal.estado.value)
+print("Prueba de cancelacion exitosa")
+
+
+# Prueba de deshacer cancelacion
+
+gestor.deshacer()
+
+assert pedido_normal.estado == EstadoPedido.EN_ESPERA
+
+print("Estado restaurado:", pedido_normal.estado.value)
+print("Prueba de deshacer cancelacion exitosa")
+
+
+# Prueba de deshacer asignacion
+
+gestor.deshacer()
+
+assert pedido_urgente.estado == EstadoPedido.EN_ESPERA
+
+print("Prueba de deshacer asignacion exitosa")
+
+
+# Prueba de prioridad restaurada
+
+assert gestor.asignar_siguiente() == pedido_urgente
+
+print("Prueba de prioridad restaurada exitosa")
+
+
+# Prueba de deshacer creacion
+
+gestor.deshacer()
+gestor.deshacer()
+
+assert gestor.buscar_pedido(pedido_urgente.id) is None
+assert len(cliente_prueba.historial) == 1
+
+print("Prueba de deshacer creacion exitosa")
+
+
+# Prueba de consistencia de la cola
+
+assert gestor.asignar_siguiente() == pedido_normal
+assert gestor.asignar_siguiente() is None
+
+print("Prueba de consistencia de la cola exitosa")
+
+
+# Prueba de cliente inexistente
+
+assert gestor.crear_pedido(
+    999, "Pizza", 35000, "Centro", False
+) is None
+
+print("Prueba de cliente inexistente exitosa")
+
+
+# Prueba de restauracion del orden FIFO
+
+gestor_fifo = GestorPedidos(clientes_hash)
+
+pedido_a = gestor_fifo.crear_pedido(
+    123, "A", 10000, "Centro", False
+)
+
+pedido_b = gestor_fifo.crear_pedido(
+    123, "B", 10000, "Centro", False
+)
+
+pedido_c = gestor_fifo.crear_pedido(
+    123, "C", 10000, "Centro", False
+)
+
+assert gestor_fifo.cancelar_pedido(pedido_b.id)
+
+gestor_fifo.deshacer()
+
+assert gestor_fifo.asignar_siguiente() == pedido_a
+assert gestor_fifo.asignar_siguiente() == pedido_b
+assert gestor_fifo.asignar_siguiente() == pedido_c
+
+print("Prueba de restauracion FIFO exitosa")
+
+
+# Prueba de deshacer con pila vacia
+
+gestor_vacio = GestorPedidos(TablaHash())
+
+assert gestor_vacio.deshacer() is None
+
+print("Prueba de pila vacia exitosa")
+
+print("\nTODAS LAS PRUEBAS DEL GESTOR EXITOSAS")
+
+
