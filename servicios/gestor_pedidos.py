@@ -191,10 +191,10 @@ class GestorPedidos:
         while actual is not None:
             pedido = actual._dato
 
-        if pedido.estado == EstadoPedido.EN_ESPERA:
-            if pedido.urgente == urgente:
-                print(pedido)
+            if pedido.estado == EstadoPedido.EN_ESPERA:
+                if pedido.urgente == urgente:
+                    print(pedido)
 
-        actual = actual._siguiente
+            actual = actual._siguiente
 
     
