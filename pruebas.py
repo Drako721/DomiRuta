@@ -8,7 +8,7 @@ from util.recursion import (
     buscar_recursivo,
     invertir_lista
 )
-#---------------------------------------------------------------------#
+#-----------------------------------------------------------------------------------------------#
 lista = ListaEnlazada()
 
 print("Eliminar de lista vacía:", lista.eliminar(10))
@@ -31,7 +31,7 @@ try:
 except IndexError:
     print("Posición inválida detectada")
 
-#---------------------------------------------------------------------#
+#-----------------------------------------------------------------------------------------------#
 
 print("\n--- PRUEBA DE CLIENTES Y PEDIDOS ---")
 
@@ -51,7 +51,7 @@ print(cliente.historial)
 
 print("\nCantidad de pedidos:", len(cliente.historial))
 
-#---------------------------------------------------------------------#
+#-----------------------------------------------------------------------------------------------#
 
 print("\n--- PRUEBAS DE RECURSION ---")
 
@@ -88,7 +88,7 @@ assert str(lista_recursiva) == "4 -> 3 -> 2 -> 1"
 
 print("Prueba de inversion: exitosa")
 
-#--------------------------------------------------------------------#
+#------------------------------------------------------------------------------------------------#
 
 from estructuras.pila import Pila
 
@@ -114,12 +114,12 @@ try:
 except IndexError:
     print("Error de pila vacía detectado correctamente")
 
-#--------------------------------------------------------------------#
+#------------------------------------------------------------------------------------------------#
 from modelo.operacion import Operacion
 from modelo.pedido import Pedido, EstadoPedido
 from estructuras.pila import Pila
 
-#--------------------------------------------------------------------#
+#------------------------------------------------------------------------------------------------#
 
 print("\n--- PRUEBA DE DESHACER OPERACION ---")
 
@@ -150,7 +150,7 @@ assert pedido_prueba.estado == EstadoPedido.EN_ESPERA
 
 print("Prueba exitosa")
 
-#-----------------------------------------------------------------#
+#------------------------------------------------------------------------------------------------#
 
 
 from estructuras.cola import Cola
@@ -177,7 +177,7 @@ try:
 except IndexError:
     print("Error de cola vacia detectado correctamente")
 
-#-----------------------------------------------------------------#
+#-----------------------------------------------------------------------------------------------#
 
 
 from estructuras.cola_prioridad import ColaPrioridad
@@ -209,7 +209,7 @@ assert cuarto == "C"
 print("Cola vacia:", cola_prioridad.esta_vacia())
 print("Prueba exitosa")
 
-#-----------------------------------------------------------------#
+#-----------------------------------------------------------------------------------------------#
 
 from estructuras.tabla_hash import TablaHash
 
@@ -295,7 +295,7 @@ print("Prueba de redimensionamiento exitosa")
 
 print("\nTODAS LAS PRUEBAS DE TABLA HASH EXITOSAS")
 
-#-------------------------------------------------------------------#
+#-----------------------------------------------------------------------------------------------#
 
 from servicios.gestor_pedidos import GestorPedidos
 from estructuras.tabla_hash import TablaHash
@@ -467,4 +467,150 @@ print("Prueba de pila vacia exitosa")
 
 print("\nTODAS LAS PRUEBAS DEL GESTOR EXITOSAS")
 
+#-----------------------------------------------------------------------------------------------#
 
+from estructuras.arbol_bst import ArbolBST
+
+
+def probar_arbol_bst() -> None:
+    """Comprobamos el funcionamiento del arbol BST."""
+
+    print("\n--- PRUEBAS DEL ARBOL BST ---")
+
+    arbol = ArbolBST[int]()
+
+    # Prueba de arbol vacio
+
+    assert arbol.esta_vacio()
+    assert arbol.buscar(50) is None
+    assert arbol.eliminar(50) is False
+    assert arbol.contar_nodos() == 0
+    assert arbol.contar_hojas() == 0
+    assert arbol.altura() == -1
+    assert arbol.minimo() is None
+    assert arbol.maximo() is None
+
+    print("Prueba de arbol vacio exitosa")
+
+    # Prueba de insercion
+
+    assert arbol.insertar(50)
+    assert arbol.insertar(30)
+    assert arbol.insertar(70)
+    assert arbol.insertar(20)
+    assert arbol.insertar(40)
+    assert arbol.insertar(60)
+    assert arbol.insertar(80)
+
+    assert arbol.contar_nodos() == 7
+
+    print("Prueba de insercion exitosa")
+
+    # Prueba de duplicados
+
+    assert arbol.insertar(50) is False
+    assert arbol.contar_nodos() == 7
+
+    print("Prueba de duplicados exitosa")
+
+    # Prueba de busqueda
+
+    assert arbol.buscar(40) == 40
+    assert arbol.buscar(80) == 80
+    assert arbol.buscar(100) is None
+
+    print("Prueba de busqueda exitosa")
+
+    # Prueba de minimo y maximo
+
+    assert arbol.minimo() == 20
+    assert arbol.maximo() == 80
+
+    print("Prueba de minimo y maximo exitosa")
+
+    # Prueba de altura y hojas
+
+    assert arbol.altura() == 2
+    assert arbol.contar_hojas() == 4
+
+    print("Prueba de altura y hojas exitosa")
+
+    # Prueba de recorrido inorden
+
+    assert str(arbol.inorden()) == (
+        "20 -> 30 -> 40 -> 50 -> 60 -> 70 -> 80"
+    )
+
+    print("Inorden:", arbol.inorden())
+    print("Prueba de inorden exitosa")
+
+    # Prueba de recorrido preorden
+
+    assert str(arbol.preorden()) == (
+        "50 -> 30 -> 20 -> 40 -> 70 -> 60 -> 80"
+    )
+
+    print("Preorden:", arbol.preorden())
+    print("Prueba de preorden exitosa")
+
+    # Prueba de recorrido postorden
+
+    assert str(arbol.postorden()) == (
+        "20 -> 40 -> 30 -> 60 -> 80 -> 70 -> 50"
+    )
+
+    print("Postorden:", arbol.postorden())
+    print("Prueba de postorden exitosa")
+
+    # Prueba de recorrido por niveles
+
+    assert str(arbol.por_niveles()) == (
+        "50 -> 30 -> 70 -> 20 -> 40 -> 60 -> 80"
+    )
+
+    print("Por niveles:", arbol.por_niveles())
+    print("Prueba por niveles exitosa")
+
+    # Eliminar raiz con dos hijos
+
+    assert arbol.eliminar(50)
+    assert arbol.buscar(50) is None
+    assert arbol.contar_nodos() == 6
+
+    assert str(arbol.inorden()) == (
+        "20 -> 30 -> 40 -> 60 -> 70 -> 80"
+    )
+
+    print("Inorden despues de eliminar:", arbol.inorden())
+    print("Prueba de eliminar dos hijos exitosa")
+
+    # Eliminar nodo sin hijos
+
+    assert arbol.eliminar(20)
+    assert arbol.buscar(20) is None
+    assert arbol.contar_nodos() == 5
+
+    print("Prueba de eliminar hoja exitosa")
+
+    # Eliminar nodo con un hijo
+
+    assert arbol.eliminar(30)
+    assert arbol.buscar(30) is None
+    assert arbol.contar_nodos() == 4
+
+    assert str(arbol.inorden()) == (
+        "40 -> 60 -> 70 -> 80"
+    )
+
+    print("Prueba de eliminar un hijo exitosa")
+
+    # Eliminar un elemento inexistente
+
+    assert arbol.eliminar(999) is False
+
+    print("Prueba de eliminacion inexistente exitosa")
+
+    print("\nTODAS LAS PRUEBAS DEL BST EXITOSAS")
+
+
+probar_arbol_bst()
