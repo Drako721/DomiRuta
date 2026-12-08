@@ -52,3 +52,55 @@ La implementación de nodos, listas enlazadas y funciones
 recursivas permitió establecer las bases del sistema
 DomiRuta, facilitando el almacenamiento de clientes
 y pedidos, así como el procesamiento de sus historiales.
+
+### Fase 2: Experimentos de rendimiento : 
+
+### Implementacion de la pila 
+se desarrollo una pila mediante nodos siguiendo el principio de LIFO donde el ultimo elemento ingresado es el primero en salir
+
+### Implementacion de la cola simple 
+se implemento una cola mediante nodos siguiendo el principio de FIFO, donde el primero en entrar es el primero en salir. Esta estructura sirve como base para poder ordenar los pedidos
+
+### Implementacion de la cola de prioridad 
+para desarrollar la cola de prioridad se utilizaron dos colas simples: una para los pedidos urgentes y otra para los pedidos normales.Esto permite que los pedidos urgentes, conservando el orden de llegada entre los pedidos que pertenecen a una misma prioridad, facilita que se administren los pedidos sin realizar ordenamientos adicionales.
+
+### Clase operacion 
+se implemento la clase operacion para almacenar el tipo de accion realizada, el pedido afectado y su estado anterior. Almacena una pila, permitiendo recuperar la información necesaria para deshacer los cambios realizados.
+
+### Implementacion de tabla hash
+Se desarrollo una tabla hash para optimizar el registro y la busqueda de clientes mediante su codigo.Cuenta con una capacidad de 11 posiciones y utiliza la siguiente funcion hash : Posicion = codigo % capacidad. Cuando el factor de carga supera 0,75 la tabla aumenta su capacidad al siguiente numero primero a partir del doble de la capacidad anterior y redistribuye los elementos almacenados.Permitiendo una distribucion adecauda de los clientes y favorece la busqueda.
+
+### Gestor de pedidos
+Se encarga de intergrar las estructuras desarrolladas durante las primeras durante las primeras dos fases del proyectos. Utiliza lista enlazadas para almacenar los pedidos, una cola de prioridad para administrar los pedidos pendientes, una pila para registrar las operaciones y una tabla hash para consultar los clientes.
+
+### Integracion con el menu principal 
+se actualizo el menu principal para incorporar las nuevas funcionalidades del sistema, conservando las operaciones desarrolladas durante la primera fase.
+La busqueda de clientes mediante la lista enlaza fue sustituida por la busqueda mediante la tabla hash, mientras que la administracion de los pedidos paso a realizarse mediante el gestor de pedidos.
+
+### Pruebas realizadas
+Se realizaron pruebas para comprobar el funcionamiento de las estructuras y su integración con el sistema.Entre las principales pruebas se encuentran:
+Inserción y eliminación de elementos en la pila.
+Funcionamiento FIFO de la cola simple.
+Atención prioritaria de pedidos urgentes.
+Resolución de colisiones en la tabla hash.
+Redimensionamiento de la tabla hash.
+Creación, asignación, cancelación y entrega de pedidos.
+Restauración de estados mediante la opción deshacer.
+
+### Experimento de rendimiento 
+Se generaron 10.000 clientes con códigos aleatorios y se almacenaron en ambas estructuras. Posteriormente, se realizaron 1.000 búsquedas utilizando los mismos códigos.
+Para medir los tiempos de ejecución se utilizó la función time.perf_counter() de Python.
+
+### Analisis de resultados
+En la ejecución realizada, la tabla hash presentó un tiempo de búsqueda aproximadamente 300,52 veces menor que el de la lista enlazada, lo que representa una reducción del tiempo de ejecución del 99,67 %.
+
+Esta diferencia se debe a que la lista enlazada necesita recorrer secuencialmente sus nodos, mientras que la tabla hash calcula directamente la posición donde debe buscar el cliente.
+
+Los resultados justifican la utilización de la tabla hash para consultar clientes dentro del sistema DomiRuta
+
+### Conclusion de la fase 2 
+Durante esta fase se logró mejorar el funcionamiento del sistema mediante la implementación e integración de pilas, colas, colas de prioridad y tablas hash.
+
+Cada estructura cumple una función específica dentro del proyecto. La pila permite deshacer operaciones, las colas administran los pedidos según su llegada y prioridad, y la tabla hash optimiza la búsqueda de clientes.
+
+La integración de estas estructuras permitió construir un sistema de gestión de pedidos más organizado, eficiente y funcional, estableciendo las bases necesarias para continuar con la tercera fase del proyecto.
