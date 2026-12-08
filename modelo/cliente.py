@@ -14,4 +14,18 @@ class Cliente:
     def __str__(self) -> str:
         """Mostramos la informacion del cliente. """
         return f"{self.codigo} - {self.nombre} - {self.telefono} - {self.barrio}"
+
+                                                                                                    ##
+    def __lt__(self, otro: "Cliente") -> bool:
+        """comparamos si el codigo de un cliente es menor."""
+
+        return self.codigo < otro.codigo
+
+    def __eq__(self, otro: object) -> bool:
+        """comparamos si dos clientes tienen el mismo ccodigo."""
+
+        if not isinstance(otro, Cliente):
+            return False
+
+        return self.codigo == otro.codigo
     

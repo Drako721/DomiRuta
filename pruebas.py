@@ -614,3 +614,108 @@ def probar_arbol_bst() -> None:
 
 
 probar_arbol_bst()
+
+#--------------------------------------------------------------------------------------------------------------#
+
+from servicios.directorio_clientes import DirectorioClientes
+from modelo.cliente import Cliente
+
+
+def probar_directorio_clientes() -> None:
+    """Comprobamos el directorio de clientes."""
+
+    print("\n--- PRUEBAS DEL DIRECTORIO ---")
+
+    directorio = DirectorioClientes()
+
+    # Prueba de directorio vacio
+
+    assert directorio.esta_vacio()
+    assert directorio.cantidad_clientes() == 0
+
+    print("Prueba de directorio vacio exitosa")
+
+    # Creamos los clientes
+
+    cliente1 = Cliente(50, "Juan", "3101111111", "Centro")
+    cliente2 = Cliente(30, "Maria", "3102222222", "Chipre")
+    cliente3 = Cliente(70, "Carlos", "3103333333", "Palermo")
+    cliente4 = Cliente(20, "Ana", "3104444444", "Centro")
+    cliente5 = Cliente(40, "Pedro", "3105555555", "Milan")
+
+    # Prueba de registro
+
+    assert directorio.registrar_cliente(cliente1)
+    assert directorio.registrar_cliente(cliente2)
+    assert directorio.registrar_cliente(cliente3)
+    assert directorio.registrar_cliente(cliente4)
+    assert directorio.registrar_cliente(cliente5)
+
+    assert directorio.cantidad_clientes() == 5
+
+    print("Prueba de registro exitosa")
+
+    # Prueba de duplicados
+
+    duplicado = Cliente(50, "Luis", "3106666666", "Centro")
+
+    assert directorio.registrar_cliente(duplicado) is False
+    assert directorio.cantidad_clientes() == 5
+
+    print("Prueba de duplicados exitosa")
+
+    # Prueba de reporte ordenado
+
+    resultado = directorio.reporte_ordenado()
+
+    assert len(resultado) == 5
+
+    assert resultado.obtener(0).codigo == 20
+    assert resultado.obtener(1).codigo == 30
+    assert resultado.obtener(2).codigo == 40
+    assert resultado.obtener(3).codigo == 50
+    assert resultado.obtener(4).codigo == 70
+
+    print("Prueba de reporte ordenado exitosa")
+
+    # Prueba de reporte por rango
+
+    resultado = directorio.reporte_rango(30, 50)
+
+    assert len(resultado) == 3
+
+    assert resultado.obtener(0).codigo == 30
+    assert resultado.obtener(1).codigo == 40
+    assert resultado.obtener(2).codigo == 50
+
+    print("Prueba de reporte por rango exitosa")
+
+    # Prueba de rango sin resultados
+
+    resultado = directorio.reporte_rango(100, 200)
+
+    assert len(resultado) == 0
+
+    print("Prueba de rango vacio exitosa")
+
+    # Prueba de rango incorrecto
+
+    resultado = directorio.reporte_rango(80, 20)
+
+    assert len(resultado) == 0
+
+    print("Prueba de rango incorrecto exitosa")
+
+    # Prueba de limites iguales
+
+    resultado = directorio.reporte_rango(40, 40)
+
+    assert len(resultado) == 1
+    assert resultado.obtener(0).codigo == 40
+
+    print("Prueba de limites iguales exitosa")
+
+    print("\nTODAS LAS PRUEBAS DEL DIRECTORIO EXITOSAS")
+
+
+probar_directorio_clientes()
