@@ -1,7 +1,7 @@
-from estructuras.lista_enlazada import ListaEnlazada
 from estructuras.tabla_hash import TablaHash
 from modelo.cliente import Cliente
 from servicios.gestor_pedidos import GestorPedidos
+from servicios.directorio_clientes import DirectorioClientes
 from util.recursion import sumar_valores, contar_urgentes
 
 
@@ -9,7 +9,7 @@ def main() -> None:
     """Ejecutamos el menu principal de DomiRuta."""
 
     clientes = TablaHash[Cliente]()
-    lista_clientes = ListaEnlazada[Cliente]()
+    directorio = DirectorioClientes()
     gestor = GestorPedidos(clientes)
 
     while True:
@@ -19,12 +19,13 @@ def main() -> None:
         print("2. Buscar cliente")
         print("3. Crear pedido")
         print("4. Consultar historial de pedidos")
-        print("5. Mostrar clientes registrados")
+        print("5. Mostrar clientes ordenados por codigo")
         print("6. Asignar siguiente pedido")
         print("7. Cancelar pedido")
         print("8. Ver cola de espera")
         print("9. Deshacer ultima operacion")
         print("10. Entregar pedido")
+        print("11. Consultar clientes por rango de codigos")
         print("0. Salir")
 
         opcion = input("Seleccione una opcion: ")
@@ -47,10 +48,15 @@ def main() -> None:
                     codigo, nombre, telefono, barrio
                 )
 
-                clientes.insertar(codigo, cliente)
-                lista_clientes.insertar_final(cliente)
+                if directorio.registrar_cliente(cliente):
 
-                print("Cliente registrado correctamente.")
+                    clientes.insertar(codigo, cliente)
+
+                    print("Cliente registrado correctamente.")
+
+                else:
+
+                    print("No se pudo registrar el cliente.")
 
             elif opcion == "2":
 
@@ -59,6 +65,7 @@ def main() -> None:
 
                 if cliente is not None:
                     print(cliente)
+
                 else:
                     print("Cliente no encontrado.")
 
@@ -95,9 +102,12 @@ def main() -> None:
                 )
 
                 if pedido is not None:
+
                     print("Pedido creado correctamente.")
                     print("ID del pedido:", pedido.id)
+
                 else:
+
                     print("No se pudo crear el pedido.")
 
             elif opcion == "4":
@@ -118,6 +128,7 @@ def main() -> None:
                 actual = cliente.historial._cabeza
 
                 while actual is not None:
+
                     print(actual._dato)
                     actual = actual._siguiente
 
@@ -130,14 +141,20 @@ def main() -> None:
 
             elif opcion == "5":
 
-                if lista_clientes.esta_vacia():
+                resultado = directorio.reporte_ordenado()
+
+                if resultado.esta_vacia():
+
                     print("No hay clientes registrados.")
 
                 else:
 
-                    actual = lista_clientes._cabeza
+                    print("\n--- CLIENTES ORDENADOS ---")
+
+                    actual = resultado._cabeza
 
                     while actual is not None:
+
                         print(actual._dato)
                         actual = actual._siguiente
 
@@ -146,8 +163,11 @@ def main() -> None:
                 pedido = gestor.asignar_siguiente()
 
                 if pedido is None:
+
                     print("No hay pedidos en espera.")
+
                 else:
+
                     print("Pedido asignado correctamente:")
                     print(pedido)
 
@@ -156,8 +176,11 @@ def main() -> None:
                 id_pedido = int(input("ID del pedido: "))
 
                 if gestor.cancelar_pedido(id_pedido):
+
                     print("Pedido cancelado correctamente.")
+
                 else:
+
                     print("No se pudo cancelar el pedido.")
 
             elif opcion == "8":
@@ -169,8 +192,11 @@ def main() -> None:
                 operacion = gestor.deshacer()
 
                 if operacion is None:
+
                     print("No hay operaciones para deshacer.")
+
                 else:
+
                     print("Operacion deshecha:")
                     print(operacion)
 
@@ -179,9 +205,43 @@ def main() -> None:
                 id_pedido = int(input("ID del pedido: "))
 
                 if gestor.entregar_pedido(id_pedido):
+
                     print("Pedido entregado correctamente.")
+
                 else:
+
                     print("No se pudo entregar el pedido.")
+
+            elif opcion == "11":
+
+                minimo = int(input("Codigo minimo: "))
+                maximo = int(input("Codigo maximo: "))
+
+                if minimo > maximo:
+
+                    print("El rango no es valido.")
+                    continue
+
+                resultado = directorio.reporte_rango(
+                    minimo, maximo
+                )
+
+                if resultado.esta_vacia():
+
+                    print("No hay clientes en este rango.")
+
+                else:
+
+                    print("\n--- CLIENTES POR RANGO ---")
+
+                    actual = resultado._cabeza
+
+                    while actual is not None:
+
+                        print(actual._dato)
+                        actual = actual._siguiente
+
+                    print("Clientes encontrados:", len(resultado))
 
             elif opcion == "0":
 
@@ -198,4 +258,4 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    main()        
