@@ -53,7 +53,7 @@ recursivas permitió establecer las bases del sistema
 DomiRuta, facilitando el almacenamiento de clientes
 y pedidos, así como el procesamiento de sus historiales.
 
-### Fase 2: Experimentos de rendimiento : 
+## Fase 2: Pilas, colas y tablas hash
 
 ### Implementacion de la pila 
 se desarrollo una pila mediante nodos siguiendo el principio de LIFO donde el ultimo elemento ingresado es el primero en salir
@@ -91,6 +91,16 @@ Restauración de estados mediante la opción deshacer.
 Se generaron 10.000 clientes con códigos aleatorios y se almacenaron en ambas estructuras. Posteriormente, se realizaron 1.000 búsquedas utilizando los mismos códigos.
 Para medir los tiempos de ejecución se utilizó la función time.perf_counter() de Python.
 
+### Resultados del experimento
+
+| Característica | Lista enlazada | Tabla hash |
+| Clientes registrados | 10000 | 10000 |
+| Búsquedas realizadas | 1000 | 1000 |
+| Clientes encontrados | 1000 | 1000 |
+| Tiempo en segundos | 0.331867 | 0.00110430 |
+| Complejidad promedio | O(n) | O(1) |
+| Complejidad en el peor caso | O(n) | O(n) |
+
 ### Analisis de resultados
 En la ejecución realizada, la tabla hash presentó un tiempo de búsqueda aproximadamente 300,52 veces menor que el de la lista enlazada, lo que representa una reducción del tiempo de ejecución del 99,67 %.
 
@@ -104,3 +114,39 @@ Durante esta fase se logró mejorar el funcionamiento del sistema mediante la im
 Cada estructura cumple una función específica dentro del proyecto. La pila permite deshacer operaciones, las colas administran los pedidos según su llegada y prioridad, y la tabla hash optimiza la búsqueda de clientes.
 
 La integración de estas estructuras permitió construir un sistema de gestión de pedidos más organizado, eficiente y funcional, estableciendo las bases necesarias para continuar con la tercera fase del proyecto.
+
+## Fase 3: Árboles binarios de búsqueda
+
+### Implementación del BST
+
+Se desarrolló un árbol binario de búsqueda mediante nodos que contienen un dato y dos referencias, correspondientes al hijo izquierdo y al hijo derecho.
+
+Se implementaron los métodos de inserción, búsqueda, eliminación, mínimo, máximo, altura, conteo de nodos y conteo de hojas.
+
+Para la eliminación se consideraron los tres casos posibles: nodos sin hijos, nodos con un hijo y nodos con dos hijos.
+
+### Recorridos
+
+Se implementaron los recorridos inorden, preorden y postorden mediante recursividad. Para el recorrido por niveles se reutilizó la cola simple desarrollada durante la segunda fase.
+
+### Directorio de clientes
+
+Se desarrolló la clase DirectorioClientes para almacenar los clientes en el árbol binario de búsqueda, utilizando su código como criterio de comparación.
+
+Para permitir estas comparaciones se implementaron los métodos especiales `__lt__` y `__eq__` en la clase Cliente.
+
+### Reportes
+
+El reporte ordenado utiliza el recorrido inorden para presentar los clientes de menor a mayor código.
+
+El reporte por rango utiliza la poda de ramas para evitar recorrer aquellos subárboles que no pueden contener clientes dentro del intervalo solicitado.
+
+### Decisiones de diseño
+
+Se mantiene la tabla hash para realizar búsquedas individuales de clientes, mientras que el árbol binario permite generar reportes ordenados y por rango.
+
+Esta combinación permite aprovechar las ventajas de ambas estructuras sin duplicar los objetos que representan a los clientes.
+
+### Conclusión de la fase 3
+
+El árbol binario de búsqueda complementa las estructuras desarrolladas durante las fases anteriores y permite incorporar funcionalidades de organización y generación de reportes al sistema DomiRuta.
