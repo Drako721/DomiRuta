@@ -1,6 +1,7 @@
 from enum import Enum
 
 class EstadoPedido(Enum):
+    """Representamos los estados posibles de un pedido."""
 
     EN_ESPERA = "En espera"
     ASIGNADO = "Asignado"

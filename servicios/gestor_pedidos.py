@@ -141,12 +141,12 @@ class GestorPedidos:
 
         if operacion.tipo == "crear":
 
-            Cliente = self._clientes.buscar(           
+            cliente = self._clientes.buscar(
                 pedido.codigo_cliente
             )
 
-            if Cliente is not None:
-                Cliente.historial.eliminar(pedido)
+            if cliente is not None:
+                cliente.historial.eliminar(pedido)
 
             self._pedidos.eliminar(pedido)
 
@@ -154,7 +154,8 @@ class GestorPedidos:
             pedido.estado = operacion.estado_anterior
 
         self._reconstruir_cola()
-        return Operacion
+
+        return operacion
 
     def _reconstruir_cola(self) -> None:
         """Reconstruimos la cola con los pedidos en espera."""

@@ -1,16 +1,10 @@
 from estructuras.lista_enlazada import ListaEnlazada
 from modelo.pedido import Pedido
 from modelo.cliente import Cliente
-from util.recursion import (
-
-    sumar_valores,
-    contar_urgentes,
-    buscar_recursivo,
-    invertir_lista
-)
+from util.recursion import (sumar_valores,contar_urgentes,buscar_recursivo,invertir_lista)
 #-----------------------------------------------------------------------------------------------#
 lista = ListaEnlazada()
-
+assert lista.eliminar(10) is False
 print("Eliminar de lista vacía:", lista.eliminar(10))
 
 lista.insertar_inicio(10)
@@ -360,13 +354,14 @@ print("Prueba de entrega exitosa")
 
 # Prueba de deshacer entrega
 
-gestor.deshacer()
+operacion_deshecha = gestor.deshacer()
+
+assert isinstance(operacion_deshecha, Operacion)
+assert operacion_deshecha.tipo == "entregar"
 
 assert pedido_urgente.estado == EstadoPedido.ASIGNADO
 
 print("Prueba de deshacer entrega exitosa")
-
-
 # Prueba de cancelacion
 
 assert gestor.cancelar_pedido(pedido_normal.id)
